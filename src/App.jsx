@@ -1,5 +1,8 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import './App.css'
+import LoginPage from './pages/LoginPage.jsx'
+import RegisterPage from './pages/RegisterPage.jsx'
+import { API_BASE_URL } from './utils/api.js'
 
 const navigationLinks = [
   { href: '#home', label: 'Home' },
@@ -30,7 +33,7 @@ function Brand({ footer = false }) {
   )
 }
 
-function SiteHeader() {
+function SiteHeader({ currentUser, onLogout, isLoggingOut }) {
   const [menuOpen, setMenuOpen] = useState(false)
 
   function closeMenu() {
@@ -53,9 +56,19 @@ function SiteHeader() {
           ))}
         </nav>
         <div className="site-header__actions">
-          <button className="button button--red login-button" type="button">
-            Login
-          </button>
+          {currentUser ? (
+            <>
+              <span className="site-header__user login-button">Hi, {currentUser.full_name}</span>
+              <button
+                className="button button--red login-button"
+                type="button"
+                onClick={onLogout}
+                disabled={isLoggingOut}
+              >
+                {isLoggingOut ? 'Logging out…' : 'Logout'}
+              </button>
+            </>
+          ) : <a className="button button--red login-button" href="/login">Login</a>}
           <button
             className="menu-toggle"
             type="button"
@@ -84,9 +97,19 @@ function SiteHeader() {
             {link.label}
           </a>
         ))}
-        <button className="button button--red mobile-nav__login" type="button">
-          Login
-        </button>
+        {currentUser ? (
+          <>
+            <span className="mobile-nav__user">Signed in as {currentUser.full_name}</span>
+            <button
+              className="button button--red mobile-nav__login"
+              type="button"
+              onClick={onLogout}
+              disabled={isLoggingOut}
+            >
+              {isLoggingOut ? 'Logging out…' : 'Logout'}
+            </button>
+          </>
+        ) : <a className="button button--red mobile-nav__login" href="/login" onClick={closeMenu}>Login</a>}
       </nav>
     </header>
   )
@@ -343,9 +366,105 @@ function SiteFooter() {
 }
 
 function App() {
+  const pathname = window.location.pathname.replace(/\/+$/, '') || '/'
+  const [currentUser, setCurrentUser] = useState(null)
+  const [sessionCheckFailed, setSessionCheckFailed] = useState(false)
+  const [logoutFailed, setLogoutFailed] = useState(false)
+  const [isLoggingOut, setIsLoggingOut] = useState(false)
+
+  useEffect(() => {
+    if (pathname !== '/') {
+      return undefined
+    }
+
+    let active = true
+
+    async function restoreSession() {
+      try {
+        const response = await fetch(`${API_BASE_URL}/users/me`, {
+          credentials: 'include',
+        })
+
+        if (response.status === 401) {
+          if (active) {
+            setCurrentUser(null)
+            setSessionCheckFailed(false)
+          }
+          return
+        }
+        if (!response.ok) {
+          throw new Error(`Session check failed with HTTP ${response.status}.`)
+        }
+
+        const user = await response.json()
+        if (active) {
+          setCurrentUser(user)
+          setSessionCheckFailed(false)
+        }
+      } catch {
+        if (active) {
+          setCurrentUser(null)
+          setSessionCheckFailed(true)
+        }
+      }
+    }
+
+    restoreSession()
+    return () => {
+      active = false
+    }
+  }, [pathname])
+
+  async function handleLogout() {
+    if (isLoggingOut) {
+      return
+    }
+
+    setIsLoggingOut(true)
+    setLogoutFailed(false)
+    try {
+      const response = await fetch(`${API_BASE_URL}/users/logout`, {
+        method: 'POST',
+        credentials: 'include',
+      })
+      if (!response.ok) {
+        throw new Error(`Logout failed with HTTP ${response.status}.`)
+      }
+
+      setCurrentUser(null)
+      setSessionCheckFailed(false)
+    } catch {
+      setLogoutFailed(true)
+    } finally {
+      setIsLoggingOut(false)
+    }
+  }
+
+  if (pathname === '/login') {
+    return <LoginPage />
+  }
+
+  if (pathname === '/register') {
+    return <RegisterPage />
+  }
+
   return (
     <div className="app-shell">
-      <SiteHeader />
+      <SiteHeader
+        currentUser={currentUser}
+        onLogout={handleLogout}
+        isLoggingOut={isLoggingOut}
+      />
+      {sessionCheckFailed && (
+        <p className="session-check-error" role="status">
+          Could not verify your sign-in session. The home page is still available.
+        </p>
+      )}
+      {logoutFailed && (
+        <p className="logout-error" role="alert">
+          Could not sign out. Please try again.
+        </p>
+      )}
       <main id="home">
         <div className="page-container">
           <WelcomeSection />

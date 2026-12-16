@@ -103,6 +103,43 @@
   gap: 8px;
 }
 
+.site-header__user {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  color: var(--charcoal);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.mobile-nav__user {
+  margin-top: 4px;
+  padding: 10px 8px;
+  color: var(--charcoal);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.session-check-error {
+  margin: 0;
+  padding: 10px 20px;
+  color: var(--deep-red);
+  background: var(--cream-soft);
+  font-size: 14px;
+  text-align: center;
+}
+
+.logout-error {
+  margin: 0;
+  padding: 10px 20px;
+  color: var(--deep-red);
+  background: var(--cream-soft);
+  font-size: 14px;
+  text-align: center;
+}
+
 .button {
   min-height: 44px;
   display: inline-flex;
