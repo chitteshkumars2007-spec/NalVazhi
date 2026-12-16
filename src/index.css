@@ -1,0 +1,63 @@
+:root {
+  --bus-yellow: #f4c542;
+  --bus-yellow-hover: #efc13e;
+  --cream-soft: #ffefd0;
+  --deep-red: #b3262d;
+  --deep-red-hover: #910619;
+  --deep-red-soft: #ffedeb;
+  --warm-cream: #fff8e7;
+  --surface-container: #fdefd7;
+  --charcoal: #292929;
+  --white: #ffffff;
+  --muted: #5f5e5e;
+  --outline-variant: #eee1c9;
+  --font-display: 'Fredoka', sans-serif;
+  --font-body: 'Instrument Sans', sans-serif;
+  --font-mono: 'Spline Sans Mono', monospace;
+
+  font-family: var(--font-body);
+  color: var(--charcoal);
+  background: var(--warm-cream);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--charcoal);
+  outline-offset: 3px;
+}
+
+::selection {
+  color: var(--charcoal);
+  background: var(--bus-yellow);
+}
+
+#root {
+  min-height: 100vh;
+}

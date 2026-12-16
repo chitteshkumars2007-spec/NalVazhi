@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 600" role="img" aria-labelledby="title description">
+  <title id="title">Tamil Nadu public transport street scene</title>
+  <desc id="description">A cheerful yellow and red bus, auto-rickshaw, tea stall, palm trees, and kolam-inspired patterns.</desc>
+  <rect width="840" height="600" rx="28" fill="#fff8e7"/>
+  <path d="M0 0h840v342c-104-33-191-39-291-16-113 26-197 33-298 5C151 300 77 310 0 338z" fill="#ffefd0"/>
+  <circle cx="711" cy="112" r="44" fill="#f4c542"/>
+  <path d="M85 427c82-31 152-29 232-5s145 32 233 5 149-35 232-6" fill="none" stroke="#b3262d" stroke-width="5" stroke-linecap="round"/>
+  <path d="M42 434h756" stroke="#292929" stroke-width="5" stroke-linecap="round"/>
+
+  <g stroke="#292929" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M82 398V248h110v150" fill="#fff" stroke-width="5"/>
+    <path d="M71 251h132l-17-32H92z" fill="#b3262d" stroke-width="5"/>
+    <path d="M100 278h73v48h-73z" fill="#ffefd0" stroke-width="4"/>
+    <path d="M112 299h49M136 278v48" fill="none" stroke-width="3"/>
+    <path d="M102 351h68" fill="none" stroke-width="4"/>
+    <text x="136" y="376" fill="#292929" stroke="none" font-family="sans-serif" font-size="16" font-weight="700" text-anchor="middle">TEA</text>
+
+    <path d="M284 262h321c29 0 48 19 48 47v120H250V298c0-22 13-36 34-36z" fill="#f4c542" stroke-width="6"/>
+    <path d="M260 355h387v50H260z" fill="#b3262d" stroke-width="5"/>
+    <path d="M293 278h87v62h-87zM393 278h87v62h-87zM493 278h87v62h-87z" fill="#fff8e7" stroke-width="4"/>
+    <path d="M600 279h32c10 0 17 8 17 18v43h-49z" fill="#fff8e7" stroke-width="4"/>
+    <path d="M266 365h27v18h-27zM611 365h27v18h-27z" fill="#fff" stroke-width="3"/>
+    <path d="M316 355v50M354 355v50M392 355v50M430 355v50M468 355v50M506 355v50M544 355v50M582 355v50" fill="none" stroke="#fff" stroke-width="3"/>
+    <circle cx="330" cy="427" r="28" fill="#292929" stroke-width="5"/>
+    <circle cx="330" cy="427" r="11" fill="#fff8e7" stroke-width="4"/>
+    <circle cx="576" cy="427" r="28" fill="#292929" stroke-width="5"/>
+    <circle cx="576" cy="427" r="11" fill="#fff8e7" stroke-width="4"/>
+    <text x="455" y="393" fill="#fff" stroke="none" font-family="sans-serif" font-size="17" font-weight="700" text-anchor="middle">TAMIL NADU</text>
+
+    <path d="M683 342h81l28 30v49H663v-54z" fill="#f4c542" stroke-width="5"/>
+    <path d="M700 350h29v30h-40zM740 350h17l19 21v9h-36z" fill="#fff8e7" stroke-width="4"/>
+    <path d="M664 387h127" fill="none" stroke="#b3262d" stroke-width="9"/>
+    <circle cx="691" cy="423" r="17" fill="#292929" stroke-width="4"/>
+    <circle cx="760" cy="423" r="17" fill="#292929" stroke-width="4"/>
+    <circle cx="691" cy="423" r="6" fill="#fff8e7" stroke-width="3"/>
+    <circle cx="760" cy="423" r="6" fill="#fff8e7" stroke-width="3"/>
+
+    <path d="M55 400c4-80 17-153 53-207M99 243c-44-11-67-35-79-69 45 4 72 24 83 63M104 237c-2-42 12-71 42-91 8 39-2 72-37 99M101 243c28-38 59-53 96-48-20 35-49 53-90 60" fill="#4d806a" stroke-width="5"/>
+    <path d="M785 401c-2-77-15-141-47-190M743 237c-37-8-60-29-72-60 39 3 65 21 76 54M746 231c0-38 13-66 41-84 6 36-4 66-36 91M746 238c26-34 54-47 88-43-18 31-44 47-82 53" fill="#4d806a" stroke-width="5"/>
+  </g>
+
+  <g fill="none" stroke="#b3262d" stroke-width="3" opacity=".8">
+    <circle cx="226" cy="166" r="18"/>
+    <circle cx="226" cy="166" r="8"/>
+    <path d="M226 139v-11m0 76v-11m-27-27h-11m76 0h-11m-46-19-8-8m54 54-8-8m0-38 8-8m-54 54 8-8"/>
+    <path d="M80 485c16-16 32-16 48 0-16 16-32 16-48 0zm12 0c8-8 16-8 24 0-8 8-16 8-24 0z"/>
+    <path d="M694 499c16-16 32-16 48 0-16 16-32 16-48 0zm12 0c8-8 16-8 24 0-8 8-16 8-24 0z"/>
+  </g>
+  <g fill="#292929">
+    <circle cx="237" cy="183" r="3"/>
+    <circle cx="215" cy="183" r="3"/>
+    <path d="M214 192q12 12 24 0" fill="none" stroke="#292929" stroke-linecap="round" stroke-width="3"/>
+  </g>
+</svg>
