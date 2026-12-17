@@ -1,14 +1,15 @@
 import { useEffect, useState } from 'react'
 import './App.css'
 import LoginPage from './pages/LoginPage.jsx'
+import PlanJourneyPage from './pages/PlanJourneyPage.jsx'
 import RegisterPage from './pages/RegisterPage.jsx'
 import { API_BASE_URL } from './utils/api.js'
 
 const navigationLinks = [
-  { href: '#home', label: 'Home' },
-  { href: '#plan-journey', label: 'Plan Journey' },
-  { href: '#senior-citizens', label: 'Senior Citizens' },
-  { href: '#accessibility-reports', label: 'Accessibility Reports' },
+  { href: '/#home', label: 'Home' },
+  { href: '/plan-journey', label: 'Plan Journey' },
+  { href: '/#senior-citizens', label: 'Senior Citizens' },
+  { href: '/#accessibility-reports', label: 'Accessibility Reports' },
 ]
 
 function Icon({ children, className = '' }) {
@@ -21,7 +22,7 @@ function Icon({ children, className = '' }) {
 
 function Brand({ footer = false }) {
   return (
-    <a className={`brand${footer ? ' brand--footer' : ''}`} href="#home">
+    <a className={`brand${footer ? ' brand--footer' : ''}`} href="/#home">
       <span className="brand__mark">
         <Icon>{'directions_bus'}</Icon>
       </span>
@@ -33,7 +34,7 @@ function Brand({ footer = false }) {
   )
 }
 
-function SiteHeader({ currentUser, onLogout, isLoggingOut }) {
+function SiteHeader({ currentUser, onLogout, isLoggingOut, currentPage }) {
   const [menuOpen, setMenuOpen] = useState(false)
 
   function closeMenu() {
@@ -45,9 +46,9 @@ function SiteHeader({ currentUser, onLogout, isLoggingOut }) {
       <div className="site-header__inner">
         <Brand />
         <nav className="desktop-nav" aria-label="Primary navigation">
-          {navigationLinks.map((link, index) => (
+          {navigationLinks.map((link) => (
             <a
-              className={index === 0 ? 'desktop-nav__link desktop-nav__link--active' : 'desktop-nav__link'}
+              className={`desktop-nav__link${link.label === currentPage ? ' desktop-nav__link--active' : ''}`}
               href={link.href}
               key={link.href}
             >
@@ -87,9 +88,9 @@ function SiteHeader({ currentUser, onLogout, isLoggingOut }) {
         aria-label="Mobile navigation"
         hidden={!menuOpen}
       >
-        {navigationLinks.map((link, index) => (
+        {navigationLinks.map((link) => (
           <a
-            className={index === 0 ? 'mobile-nav__link mobile-nav__link--active' : 'mobile-nav__link'}
+            className={`mobile-nav__link${link.label === currentPage ? ' mobile-nav__link--active' : ''}`}
             href={link.href}
             key={link.href}
             onClick={closeMenu}
@@ -367,13 +368,15 @@ function SiteFooter() {
 
 function App() {
   const pathname = window.location.pathname.replace(/\/+$/, '') || '/'
+  const isJourneyPlanner = pathname === '/plan-journey'
+  const currentPage = isJourneyPlanner ? 'Plan Journey' : 'Home'
   const [currentUser, setCurrentUser] = useState(null)
   const [sessionCheckFailed, setSessionCheckFailed] = useState(false)
   const [logoutFailed, setLogoutFailed] = useState(false)
   const [isLoggingOut, setIsLoggingOut] = useState(false)
 
   useEffect(() => {
-    if (pathname !== '/') {
+    if (pathname !== '/' && !isJourneyPlanner) {
       return undefined
     }
 
@@ -413,7 +416,7 @@ function App() {
     return () => {
       active = false
     }
-  }, [pathname])
+  }, [isJourneyPlanner, pathname])
 
   async function handleLogout() {
     if (isLoggingOut) {
@@ -454,6 +457,7 @@ function App() {
         currentUser={currentUser}
         onLogout={handleLogout}
         isLoggingOut={isLoggingOut}
+        currentPage={currentPage}
       />
       {sessionCheckFailed && (
         <p className="session-check-error" role="status">
@@ -465,11 +469,15 @@ function App() {
           Could not sign out. Please try again.
         </p>
       )}
-      <main id="home">
-        <div className="page-container">
-          <WelcomeSection />
-          <FeatureSection />
-        </div>
+      <main id={isJourneyPlanner ? 'plan-journey' : 'home'}>
+        {isJourneyPlanner ? (
+          <PlanJourneyPage />
+        ) : (
+          <div className="page-container">
+            <WelcomeSection />
+            <FeatureSection />
+          </div>
+        )}
       </main>
       <SiteFooter />
     </div>
